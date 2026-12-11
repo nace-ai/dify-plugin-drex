@@ -1,0 +1,91 @@
+<!doctype html>
+<!--
+  The README hero. record_hero.py renders it to docs/assets/hero-{dark,light}.png (?theme=light for the light one).
+  The probabilities are from a real Drex call: the ticket below, the Choose tool's question and these three options.
+-->
+<html>
+<head>
+<meta charset="utf-8">
+<style>
+  :root {
+    --bg: #12120f; --grid: rgba(255, 255, 255, 0.035); --text: #eeede6; --muted: #a09f97; --faint: #4a4944;
+    --accent: #2fe0b0; --accent-bg: rgba(47, 224, 176, 0.08); --card: #191915; --line: #2d2d28; --edge: #34342e;
+    --chip: #1c1c18; --logo: url(../nace-logo-white.svg);
+  }
+  .light {
+    --bg: #faf9f5; --grid: rgba(0, 0, 0, 0.045); --text: #151512; --muted: #5a5952; --faint: #c9c7be;
+    --accent: #0c9c78; --accent-bg: rgba(12, 156, 120, 0.07); --card: #ffffff; --line: #e0ded5; --edge: #d3d1c7;
+    --chip: #f3f2ec; --logo: url(../nace-logo-black.svg);
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { width: 1200px; height: 560px; overflow: hidden; }
+  body {
+    background: var(--bg); color: var(--text); position: relative;
+    background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+    background-size: 60px 60px; background-position: -1px -1px;
+    font-family: -apple-system, "Helvetica Neue", sans-serif;
+  }
+  .mono { font-family: "SF Mono", ui-monospace, Menlo, monospace; }
+  .abs { position: absolute; }
+
+  .brand { left: 56px; top: 40px; display: flex; align-items: center; gap: 12px; font-size: 15px; letter-spacing: 0.18em; color: var(--muted); }
+  .cube { width: 32px; height: 34px; background: var(--logo) center / contain no-repeat; }
+  h1 { left: 52px; top: 84px; font-family: ui-serif, "New York", Georgia, serif; font-weight: 400; font-size: 84px; line-height: 1; letter-spacing: -0.02em; }
+  .tag { left: 56px; top: 186px; font-size: 22px; font-weight: 600; letter-spacing: -0.01em; }
+  .sub { left: 700px; top: 92px; width: 444px; font-size: 18px; line-height: 1.5; color: var(--muted); }
+  .chips { left: 700px; top: 186px; display: flex; gap: 8px; }
+  .chip { font-size: 13px; padding: 6px 10px; border: 1px solid var(--line); background: var(--chip); border-radius: 4px; }
+
+  .node { position: absolute; border: 1px solid var(--edge); background: var(--card); border-radius: 8px; padding: 12px 16px; }
+  .node .k { font-size: 11px; letter-spacing: 0.14em; color: var(--muted); }
+  .node .v { font-size: 16px; margin-top: 6px; line-height: 1.4; }
+  .node.drex { border-color: var(--accent); background: var(--accent-bg); }
+  .opt { display: grid; grid-template-columns: 110px 1fr 56px; align-items: center; gap: 10px; font-size: 14px; margin-top: 10px; }
+  .opt .bar { height: 6px; background: var(--line); border-radius: 3px; overflow: hidden; }
+  .opt .fill { height: 100%; background: var(--muted); }
+  .opt.win .fill { background: var(--accent); }
+  .opt.win { font-weight: 600; }
+  .opt .p { text-align: right; color: var(--muted); }
+  .branch { position: absolute; width: 196px; height: 40px; border: 1px dashed var(--faint); border-radius: 6px; color: var(--muted);
+            font-size: 14px; display: flex; align-items: center; padding: 0 14px; }
+  .branch.taken { border: 1px solid var(--accent); background: var(--accent-bg); color: var(--text); font-weight: 600; }
+  svg { left: 0; top: 0; }
+  svg path { fill: none; stroke: var(--edge); stroke-width: 1.5; }
+  svg path.taken { stroke: var(--accent); stroke-width: 2; }
+  .foot { left: 56px; top: 522px; font-size: 12px; color: var(--muted); }
+</style>
+</head>
+<body>
+  <div class="abs brand mono"><div class="cube"></div>NACE.AI</div>
+  <h1 class="abs">Drex for Dify</h1>
+  <div class="abs tag">Let a decision model pick the branch.</div>
+  <div class="abs sub">Drex answers typed questions with calibrated probabilities. These plugins put it where a Dify workflow decides where to go next.</div>
+  <div class="abs chips mono"><span class="chip">Question Classifier</span><span class="chip">Yes / No</span><span class="chip">Choose</span><span class="chip">IF/ELSE</span></div>
+
+  <svg class="abs" width="1200" height="560">
+    <path d="M 316 366 L 372 366" class="taken"/>
+    <path d="M 828 366 C 870 366, 870 300, 912 300" class="taken"/>
+    <path d="M 828 366 C 870 366, 870 366, 912 366"/>
+    <path d="M 828 366 C 870 366, 870 432, 912 432"/>
+  </svg>
+  <div class="node" style="left:56px; top:318px; width:260px; height:96px">
+    <div class="k mono">TICKET</div>
+    <div class="v">I was charged twice for my order #1234</div>
+  </div>
+  <div class="node drex" style="left:372px; top:262px; width:456px; height:208px">
+    <div class="k mono">DREX · CHOOSE</div>
+    <div class="v">Which team should handle this ticket?</div>
+    <div class="opt win mono"><span>Billing</span><div class="bar"><div class="fill" style="width:99.4%"></div></div><span class="p">0.994</span></div>
+    <div class="opt mono"><span>Tech support</span><div class="bar"><div class="fill" style="width:0.4%"></div></div><span class="p">0.004</span></div>
+    <div class="opt mono"><span>Shipping</span><div class="bar"><div class="fill" style="width:0.2%"></div></div><span class="p">0.002</span></div>
+  </div>
+  <div class="branch taken mono" style="left:912px; top:280px">→ Billing branch</div>
+  <div class="branch mono" style="left:912px; top:346px">Tech support branch</div>
+  <div class="branch mono" style="left:912px; top:412px">Shipping branch</div>
+
+  <div class="abs foot mono">Probabilities from a real call to drex-latest with this ticket, question and options</div>
+<script>
+if (new URLSearchParams(location.search).get("theme") === "light") document.documentElement.classList.add("light");
+</script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+.pytest_cache/
+.ruff_cache/
+tests/
+.env
+*.difypkg
+.DS_Store
+# Dev-only config: the plugin daemon would install from pyproject.toml instead of requirements.txt.
+pyproject.toml

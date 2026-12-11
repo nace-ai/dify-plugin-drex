@@ -1,0 +1,41 @@
+provider: drex
+label:
+  en_US: Drex
+description:
+  en_US: Drex for Question Classifier nodes only. It picks a category with a calibrated probability and does not generate text.
+icon_small:
+  en_US: icon.svg
+icon_small_dark:
+  en_US: icon-dark.svg
+icon_large:
+  en_US: icon.svg
+icon_large_dark:
+  en_US: icon-dark.svg
+background: "#F5F5F4"
+help:
+  title:
+    en_US: Get your Drex API key
+  url:
+    en_US: https://console.nace.ai/dashboard
+supported_model_types:
+  - llm
+configurate_methods:
+  - predefined-model
+provider_credential_schema:
+  credential_form_schemas:
+    - variable: api_key
+      label:
+        en_US: API Key
+      type: secret-input
+      required: true
+      placeholder:
+        en_US: Enter your Drex API key (nace_sk_...)
+models:
+  llm:
+    predefined:
+      - models/llm/*.yaml
+extra:
+  python:
+    provider_source: provider/drex.py
+    model_sources:
+      - models/llm/llm.py

@@ -1,0 +1,26 @@
+identity:
+  author: nace-ai
+  name: drex
+  label:
+    en_US: Drex
+  description:
+    en_US: Calibrated yes/no and pick-one decisions to branch a workflow on.
+  icon: icon.svg
+  icon_dark: icon-dark.svg
+  tags:
+    - utilities
+credentials_for_provider:
+  api_key:
+    type: secret-input
+    required: true
+    label:
+      en_US: Drex API key
+    placeholder:
+      en_US: nace_sk_...
+    url: https://console.nace.ai/dashboard
+tools:
+  - tools/yes_no.yaml
+  - tools/choose.yaml
+extra:
+  python:
+    source: provider/drex.py

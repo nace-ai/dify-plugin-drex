@@ -1,0 +1,54 @@
+identity:
+  name: choose
+  author: nace-ai
+  label:
+    en_US: Choose
+description:
+  human:
+    en_US: Pick one of your options for some text, with a probability for each. Branch on choice with IF/ELSE.
+  llm: Picks the option that best answers the question about the given state. Returns the choice, its confidence and a probability per option.
+parameters:
+  - name: state
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: State
+    human_description:
+      en_US: What to decide about, such as a message, a ticket or a record.
+    llm_description: Everything needed to pick an option, in full.
+  - name: question
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Question
+    human_description:
+      en_US: What to decide, such as "Which team should handle this ticket?"
+    llm_description: The question the options answer.
+  - name: options
+    type: string
+    required: true
+    form: llm
+    label:
+      en_US: Options
+    human_description:
+      en_US: Two or more options, one per line. The choice is returned exactly as written here.
+    llm_description: Two or more options, one per line.
+output_schema:
+  type: object
+  properties:
+    choice:
+      type: string
+      description: The most probable option, exactly as written in options.
+    confidence:
+      type: number
+      description: Drex's confidence in the choice, from 0 to 1.
+    probabilities:
+      type: object
+      description: Probability of each option.
+      additionalProperties:
+        type: number
+extra:
+  python:
+    source: tools/choose.py
