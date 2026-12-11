@@ -13,6 +13,17 @@ Drex is Nace's decision model: it answers typed questions with calibrated probab
 
 Dify does not let one plugin hold both a model and tools, so they install separately.
 
+## Benchmark
+
+In Dify's Question Classifier node, on 385 banking77 questions with 77 categories each (11 December 2026):
+
+| Model | Accuracy | Cost per 1,000 questions |
+| --- | --- | --- |
+| Drex plugin, `drex-max-v1.2` | **84.7%** | **$0.035** |
+| TypeSafe's Jev plugin, `jev-1.13.0` | 79.7% | $0.064 |
+
+That is 24% fewer questions sent to the wrong category. [`eval/`](eval) has the method, every answer, and one command to run it again.
+
 ## Quick start
 
 1. Sign in at https://console.nace.ai/dashboard and create a key under **API Keys**.
