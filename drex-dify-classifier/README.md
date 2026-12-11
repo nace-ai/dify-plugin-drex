@@ -27,6 +27,8 @@ $0.04 per million input tokens; output tokens are free. Dify shows the cost of e
 
 ## Benchmark
 
+In Dify's Question Classifier node, on 385 banking77 questions with 77 categories each, Drex picks the right category for 84.7%, against 79.7% for TypeSafe's Jev plugin, at about half the cost per question (11 December 2026). The [eval](https://github.com/nace-ai/dify-plugin-drex/tree/main/eval) has the method, every answer, and the command to run it again.
+
 On the [Artificial Analysis Decision Index](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index) v2.1, Drex Max v1.1 scores 72.6 and Jev 1.14 scores 66.2 (11 December 2026).
 
 ## Support

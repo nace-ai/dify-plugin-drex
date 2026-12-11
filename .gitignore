@@ -4,3 +4,5 @@ __pycache__/
 .ruff_cache/
 dist/
 .DS_Store
+eval/work/
+eval/banking77-test.parquet
