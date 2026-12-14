@@ -51,6 +51,10 @@ plugin in `X-Nace-Client` and `User-Agent`, as `<manifest name>/<manifest versio
 
 For questions or support, reach out in the Nace Discord: https://discord.com/invite/nace-ai
 
+X: https://x.com/NaceAI
+
+LinkedIn: https://www.linkedin.com/company/nace-ai/
+
 ## License
 
 [MIT](LICENSE)
