@@ -28,7 +28,9 @@ from dify_plugin.errors.model import (
     InvokeServerUnavailableError,
 )
 
-MODEL = "drex-max-v1.2"
+# drex-latest serves the newest Drex Max (drex-max-v2 since 14 December 2026). drex-max-v1.2 stays
+# selectable as a pinned version, so workflows saved with it keep working.
+MODEL = "drex-latest"
 BASE_URL = "https://console.nace.ai/v1"
 _manifest = yaml.safe_load((Path(__file__).parents[2] / "manifest.yaml").read_text())
 CLIENT = f"{_manifest['name']}/{_manifest['version']}"
