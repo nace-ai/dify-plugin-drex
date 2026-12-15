@@ -8,7 +8,7 @@ Drex is Nace's decision model: it answers typed questions with calibrated probab
 
 | Plugin | What it adds | Use it in |
 | --- | --- | --- |
-| [`drex-dify-classifier`](drex-dify-classifier) | The model `drex-max-v1.2` | A **Question Classifier** node. Category IDs and branches stay as they are. |
+| [`drex-dify-classifier`](drex-dify-classifier) | The model `drex-latest` (Drex Max v2), and `drex-max-v1.2` as a pinned version | A **Question Classifier** node. Category IDs and branches stay as they are. |
 | [`drex-dify-tools`](drex-dify-tools) | **Yes / No** and **Choose** tools, with probabilities | Any workflow, chatflow or agent. Branch on the outputs with **IF/ELSE**. |
 
 Dify does not let one plugin hold both a model and tools, so they install separately.
@@ -41,7 +41,7 @@ Each plugin is its own directory with its own `requirements.txt`:
 cd drex-dify-classifier            # or drex-dify-tools
 uv venv && uv pip install -r requirements.txt pytest ruff
 uv run pytest && uv run ruff check . && uv run ruff format --check .
-dify plugin package . -o ../dist/drex-dify-classifier-0.1.0.difypkg
+dify plugin package . -o ../dist/drex-dify-classifier-0.1.1.difypkg
 ```
 
 `dify` is the [plugin CLI](https://github.com/langgenius/dify-plugin-daemon/releases). Every request names its

@@ -51,10 +51,17 @@ def prompt(query="Where is my card?", instruction="", history="", categories=CAT
     ]
 
 
+def schemas():
+    return [
+        AIModelEntity.model_validate(yaml.safe_load(path.read_text()))
+        for path in sorted((ROOT / "models/llm").glob("*.yaml"))
+        if path.name != "_position.yaml"
+    ]
+
+
 @pytest.fixture
 def model():
-    schema = yaml.safe_load((ROOT / f"models/llm/{llm.MODEL}.yaml").read_text())
-    return llm.DrexLargeLanguageModel([AIModelEntity.model_validate(schema)])
+    return llm.DrexLargeLanguageModel(schemas())
 
 
 @pytest.fixture
@@ -72,15 +79,15 @@ def api(monkeypatch):
 
 def answer(choice):
     body = {
-        "model": "drex-max-v1.2",
+        "model": "drex-max-v2",
         "answers": {"category": {"type": "choice", "choice": choice, "confidence": 0.9}},
         "usage": {"input_tokens": 100, "output_tokens": 7},
     }
     return httpx.Response(200, json=body)
 
 
-def invoke(model, messages):
-    chunks = list(model.invoke(llm.MODEL, {"api_key": "nace_sk_test"}, messages, {}, stream=True))
+def invoke(model, messages, name=llm.MODEL):
+    chunks = list(model.invoke(name, {"api_key": "nace_sk_test"}, messages, {}, stream=True))
     assert len(chunks) == 1
     return chunks[0]
 
@@ -99,7 +106,7 @@ def test_classifies_with_one_choice_question(model, api):
     [call] = api.calls
     assert (call["method"], call["url"]) == ("POST", "https://console.nace.ai/v1/systemone")
     assert call["json"] == {
-        "model": "drex-max-v1.2",
+        "model": "drex-latest",
         "state": {"query": "Where is my card?", "conversation": "Human: hi"},
         "questions": {
             "category": {
@@ -110,6 +117,19 @@ def test_classifies_with_one_choice_question(model, api):
             }
         },
     }
+
+
+def test_drex_latest_is_offered_first_and_drex_max_v1_2_stays_a_pin():
+    position = yaml.safe_load((ROOT / "models/llm/_position.yaml").read_text())
+    assert llm.MODEL == "drex-latest"
+    assert position == ["drex-latest", "drex-max-v1.2"]
+    assert sorted(s.model for s in schemas()) == sorted(position)
+
+
+def test_a_workflow_saved_with_drex_max_v1_2_still_sends_it(model, api):
+    api.replies.append(answer("1"))
+    invoke(model, prompt(), name="drex-max-v1.2")
+    assert api.calls[0]["json"]["model"] == "drex-max-v1.2"
 
 
 def test_client_header_names_this_package(model, api):

@@ -1,0 +1,14 @@
+model: drex-latest
+label:
+  en_US: drex-latest (Question Classifier only)
+model_type: llm
+features: []
+model_properties:
+  mode: chat
+  context_size: 131072
+parameter_rules: []
+pricing:
+  input: "0.04"
+  output: "0"
+  unit: "0.000001"
+  currency: USD

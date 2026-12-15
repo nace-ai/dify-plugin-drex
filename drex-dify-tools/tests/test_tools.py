@@ -26,7 +26,7 @@ def api(monkeypatch):
 
 
 def answer(**fields):
-    return httpx.Response(200, json={"model": "drex-max-v1.2", "answers": {"q": fields}})
+    return httpx.Response(200, json={"model": "drex-max-v2", "answers": {"q": fields}})
 
 
 def outputs(tool, parameters):

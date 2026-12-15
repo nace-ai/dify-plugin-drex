@@ -6,7 +6,7 @@ Drex is Nace's decision model: it answers typed questions with calibrated probab
 
 1. Sign in at https://console.nace.ai/dashboard and create a key under **API Keys**.
 2. In Dify, install the plugin, open **Settings > Model Provider > Drex** and paste the key.
-3. In a Question Classifier node, select the model `drex-max-v1.2`.
+3. In a Question Classifier node, select the model `drex-latest`. It serves the newest Drex Max (`drex-max-v2` since 14 December 2026). `drex-max-v1.2` stays available for workflows that pin that version.
 
 ## How it works
 
@@ -27,7 +27,7 @@ $0.04 per million input tokens; output tokens are free. Dify shows the cost of e
 
 ## Benchmark
 
-In Dify's Question Classifier node, on 385 banking77 questions with 77 categories each, Drex picks the right category for 84.7%, against 79.7% for TypeSafe's Jev plugin, at about half the cost per question (11 December 2026). The [eval](https://github.com/nace-ai/dify-plugin-drex/tree/main/eval) has the method, every answer, and the command to run it again.
+In Dify's Question Classifier node, on 385 banking77 questions with 77 categories each, Drex (`drex-max-v1.2`) picks the right category for 84.7%, against 79.7% for TypeSafe's Jev plugin, at about half the cost per question (11 December 2026). The [eval](https://github.com/nace-ai/dify-plugin-drex/tree/main/eval) has the method, every answer, and the command to run it again.
 
 On the [Artificial Analysis Decision Index](https://artificialanalysis.ai/evaluations/artificial-analysis-decision-index) v2.1, Drex Max v1.1 scores 72.6 and Jev 1.14 scores 66.2 (11 December 2026).
 
